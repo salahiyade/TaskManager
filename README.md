@@ -1,5 +1,7 @@
 # Task Manager
 
+I chose the Task Manager project because of my extensive experience and familiarity with building similar projects in previous semesters, and because it is significantly more dynamic and interactive than the other options
+
 ## Project Overview
 
 Task Manager is a simple web application built with Python and Flask. It allows users to add tasks, view their tasks, mark tasks as completed, and delete tasks. Task information is stored in an SQLite database.
