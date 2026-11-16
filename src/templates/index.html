@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header class="page-header">
+            <p class="eyebrow">PERSONAL ORGANIZATION</p>
+            <h1>Task Manager</h1>
+            <p class="subtitle">Keep track of the things you need to get done.</p>
+        </header>
+
+        <section class="task-panel">
+            <form class="add-form" method="POST" action="{{ url_for('index') }}">
+                <label class="sr-only" for="title">New task</label>
+                <input id="title" name="title" type="text" maxlength="200"
+                       placeholder="Enter a task..." required>
+                <button type="submit">Add task</button>
+            </form>
+
+            <div class="list-header">
+                <h2>Your tasks</h2>
+                <span>{{ tasks|length }} total</span>
+            </div>
+
+            {% if tasks %}
+                <ul class="task-list">
+                    {% for task in tasks %}
+                        <li class="task-item {% if task.completed %}completed{% endif %}">
+                            <div class="task-details">
+                                <span class="task-title">{{ task.title }}</span>
+                                <span class="task-status">{{ "Completed" if task.completed else "Pending" }}</span>
+                            </div>
+                            <div class="task-actions">
+                                <form method="POST" action="{{ url_for('complete_task', task_id=task.id) }}">
+                                    <button class="secondary-button" type="submit">
+                                        {{ "Undo" if task.completed else "Complete" }}
+                                    </button>
+                                </form>
+                                <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}">
+                                    <button class="delete-button" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="empty-state">
+                    <h3>No tasks yet</h3>
+                    <p>Add your first task using the field above.</p>
+                </div>
+            {% endif %}
+        </section>
+        <footer>Built with Python, Flask and SQLite.</footer>
+    </main>
+</body>
+</html>
